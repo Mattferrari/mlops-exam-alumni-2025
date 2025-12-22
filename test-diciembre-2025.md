@@ -12,7 +12,7 @@
 * C. Ejecutar automáticamente el pipeline de entrenamiento definido en `dvc.yaml`.
 * D. Permitir que Git rastree la versión del dato sin incluir el archivo pesado en el repositorio.
 
-Respuesta: 
+Respuesta: B, D
 
 **2. En el contexto de DVC, ¿cuál es la diferencia fundamental entre los comandos `dvc push` y `dvc commit`?**
 * A. `dvc commit` actualiza el caché local con los cambios del workspace (vincula datos a archivos .dvc), mientras que `dvc push` sube esos cambios al almacenamiento remoto.
@@ -20,7 +20,7 @@ Respuesta:
 * C. Son comandos sinónimos, pero `dvc push` se utiliza solo para pipelines y `dvc commit` para archivos individuales.
 * D. `dvc commit` elimina versiones antiguas del caché para ahorrar espacio, mientras que `dvc push` las respalda.
 
-Respuesta: 
+Respuesta: A
 
 **3. En una arquitectura de Gitflow para MLOps, ¿cuándo es preferible usar `git rebase` en lugar de `git merge`?**
 * A. Siempre que se quiera mantener la trazabilidad exacta de cuándo se unió una rama.
@@ -28,7 +28,7 @@ Respuesta:
 * C. Para revertir cambios en una rama compartida por varios desarrolladores.
 * D. Para borrar el historial de commits de un modelo fallido.
 
-Respuesta: 
+Respuesta: B
 
 
 **4. ¿Qué ventajas ofrece DVC sobre Git en entornos de producción de IA?**
@@ -38,7 +38,7 @@ específicos.
 * C. Gestión de pipelines (DAGs) vinculando datos, código y modelos.
 * D. Soporte nativo para almacenamiento en la nube (S3, GCS, Azure) mediante protocolos
 
-Respuesta: 
+Respuesta: C, D
 
 
 **5. Al realizar Threat Modeling sobre un sistema de inferencia, ¿cuál de las siguientes acciones mitiga directamente una amenaza de 'Tampering' (Manipulación) del modelo?**
@@ -47,7 +47,7 @@ Respuesta:
 * C. Usar autenticación multifactor (MFA) para que los usuarios finales accedan a la predicción.
 * D. Encriptar los discos persistentes donde se guardan los logs del servidor.
 
-Respuesta: 
+Respuesta: A
 
 
 **6. Estás configurando Trivy en un pipeline de CI/CD. ¿Qué tipos de escaneos puede realizar para proteger tu infraestructura MLOps?**
@@ -56,7 +56,7 @@ Respuesta:
 * C. Detección de vulnerabilidad "Prompt Injection" en el contenedor.
 * D. Análisis de sesgo (bias) en los datasets de entrenamiento.
 
-Respuesta: 
+Respuesta: A
 
 
 **7. ¿Cuál es la principal amenaza de seguridad al usar imágenes base de Docker no verificadas (ej. `python:3.9` de un usuario desconocido)?**
@@ -65,7 +65,7 @@ Respuesta:
 * C. Incompatibilidad con el escalado automático de Kubernetes.
 * D. Aumento del tiempo de latencia en la inferencia por capas innecesarias.
 
-Respuesta: 
+Respuesta: B
 
 
 **8. Según el Threat Modeling, ¿qué medida mitiga el riesgo de "Information Disclosure" en un Model Registry?**
@@ -75,7 +75,7 @@ Respuesta:
 * C. Usar DVC para versionar los modelos.
 * D. Implementar RBAC (Role-Based Access Control) estricto y cifrado de conexiones TLS.
 
-Respuesta: 
+Respuesta: D
 
 
 **9. ¿Qué métricas son esenciales monitorear en Prometheus para detectar "Concept Drift" en un modelo en producción?**
@@ -84,7 +84,7 @@ Respuesta:
 * C. Desviación de los valores de entrada (features) respecto a la línea base de entrenamiento.
 * D. Número de reinicios del contenedor del predictor.
 
-Respuesta: 
+Respuesta: A, C
 
 
 **10. En GitHub Actions, ¿cuál es la diferencia de seguridad fundamental entre usar `secrets` y `vars` (variables de entorno de repositorio)?**
@@ -93,7 +93,7 @@ Respuesta:
 * C. Las `vars` solo funcionan en runners auto-alojados y los `secrets` en runners de GitHub.
 * D. No hay diferencia técnica; ambos se cifran con el mismo algoritmo.
 
-Respuesta: 
+Respuesta: B
 
 
 **11. Si se desea ejecutar un pipeline de entrenamiento que requiere hardware especializado (NVIDIA GPU) dentro de GitHub Actions, ¿cuál es la arquitectura recomendada?**
@@ -102,7 +102,7 @@ Respuesta:
 * C. Usar una action de la comunidad que virtualice una GPU dentro de la memoria RAM del runner.
 * D. Configurar y utilizar 'Self-hosted Runners' en servidores propios o instancias de nube que tengan instalada la GPU.
 
-Respuesta: 
+Respuesta: D
 
 
 **12. En un entorno de MLOps con Docker Compose, necesitas que el contenedor de entrenamiento se comunique con un servidor de MLflow en la misma máquina. ¿Cuál es la mejor práctica para referenciarlo?**
@@ -111,7 +111,7 @@ Respuesta:
 * C. Usar el nombre del servicio definido en el archivo YAML (ej. `http://mlflow:5000`), aprovechando el DNS interno de la red de Docker Compose.
 * D. Ejecutar ambos procesos en el mismo contenedor para compartir la interfaz `localhost`.
 
-Respuesta: 
+Respuesta: C
 
 
 **13. Al inspeccionar un clúster, observas un Pod de inferencia en estado `CrashLoopBackOff`. ¿Cuál es el primer comando técnico que deberías ejecutar para diagnosticar si el error se debe a un fallo en el código de carga del modelo?**
@@ -121,7 +121,7 @@ Respuesta:
 * D. `kubectl top pod <nombre-del-pod>`
 
 
-Respuesta: 
+Respuesta: A
 
 
 
@@ -132,7 +132,7 @@ Respuesta:
 * D. `docker logs --all`
 
 
-Respuesta: 
+Respuesta: C
 
 
 **15. ¿Qué componente de Kubernetes permite que KServe asigne tráfico gradualmente (Canary Deployment) entre dos versiones de un modelo?**
@@ -141,7 +141,7 @@ Respuesta:
 * C. ConfigMap.
 * D. Etcd.
 
-Respuesta: 
+Respuesta: B
 
 
 **16. En KServe, ¿cuál es la función del componente "Transformer"?**
@@ -150,7 +150,7 @@ Respuesta:
 * C. Servir de capa intermedia para responder las peticiones POST.
 * D. Comprimir el modelo de `.pth` a `.onnx`.
 
-Respuesta: 
+Respuesta: A
 
 
 **17. Al definir un recurso en Kubernetes, ¿cuál es la diferencia entre `requests` y `limits` de memoria?**
@@ -159,7 +159,7 @@ Respuesta:
 * C. No hay diferencia, son sinónimos en las nuevas versiones de Kubernetes.
 * D. `requests` se aplica a la CPU y `limits` solo a la GPU.
 
-Respuesta: 
+Respuesta: B
 
 
 **18. Un ingeniero intenta realizar un `git merge` de una rama de experimento, pero recibe un mensaje de "Merge Conflict" en el archivo `params.yaml`. ¿Qué indica este estado y cómo debe resolverse?**
@@ -169,7 +169,7 @@ Respuesta:
 * D. Git ha corrompido el archivo y se debe revertir toda la rama al último estado estable mediante `git reset --hard`.
 
 
-Respuesta: 
+Respuesta: C
 
 
 
@@ -179,7 +179,7 @@ Respuesta:
 * C. El servidor DVC no tiene la hora correctamente sincronizada.
 * D. La versión de DVC está deprecada.
 
-Respuesta: 
+Respuesta: A
 
 
 **20. Al usar Docker Compose para persistir los modelos entrenados en el disco local del host (fuera del contenedor), ¿qué configuración es necesaria en el archivo YAML?**
@@ -188,5 +188,5 @@ Respuesta:
 * C. Usar la instrucción `EXPOSE 8080` para abrir el canal de transferencia de archivos.
 * D. Los contenedores de Docker persisten todos los archivos en el host de forma automática al terminar su ejecución.
 
-Respuesta: 
+Respuesta: B
 

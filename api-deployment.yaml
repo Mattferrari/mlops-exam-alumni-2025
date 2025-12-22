@@ -3,21 +3,20 @@ kind: Deployment
 metadata:
   name: mlops-exam-api-deployment
   labels:
-    app: 
+    app: mlops-exam-api
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: 
+      app: mlops-exam-api
   template:
     metadata:
       labels:
-        app: 
+        app: mlops-exam-api
     spec:
       containers:
-      - name: 
+      - name: mlops-exam-api
         image: gcr.io/icai2025/mlops-exam-api:latest
         ports:
-        - name: 
-          containerPort: 
-
+        - name: http
+          containerPort: 5500

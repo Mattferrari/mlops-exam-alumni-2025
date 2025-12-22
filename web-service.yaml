@@ -4,9 +4,9 @@ metadata:
   name: mlops-web-service
 spec:
   selector:
-    app: 
+    app: mlops-exam-web
   ports:
     - protocol: TCP
-      port: 
-      targetPort: 
-  type:
+      port: 80
+      targetPort: 8501
+  type: LoadBalancer
