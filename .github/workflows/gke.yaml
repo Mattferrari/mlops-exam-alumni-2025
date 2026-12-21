@@ -4,6 +4,9 @@ on: [push, pull_request]
 jobs:
   deploy-to-gke:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # necesario para la federación de identidad
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -15,7 +18,9 @@ jobs:
         name: Authenticate to Google Cloud
         uses: 'google-github-actions/auth@v2'
         with:
-          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+          # Federación de identidad: no hace falta clave JSON (la política del proyecto la bloquea)
+          workload_identity_provider: 'projects/832790343706/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: '${{ vars.GCP_SA_EMAIL }}'
       - name: Set up gcloud CLI and kubectl
         uses: 'google-github-actions/setup-gcloud@v2'
         with:
@@ -31,7 +36,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Configure Docker to use GCR
-        run: gcloud auth configure-docker
+        run: gcloud auth configure-docker --quiet
       # ----------------------------------------------------------------------
       # 1. API: CONSTRUCCIÓN, ESCANEO Y PUSH
       # ----------------------------------------------------------------------
